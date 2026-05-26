@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c0c0c"/>
+      <stop offset="50%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:rgba(102,126,234,0.3)"/>
+      <stop offset="100%" style="stop-color:transparent"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="500" height="400" fill="url(#bg)"/>
+  
+  <!-- Glow Orbs -->
+  <circle cx="50" cy="50" r="100" fill="url(#orb)" opacity="0.5"/>
+  <circle cx="450" cy="350" r="100" fill="url(#orb)" opacity="0.5"/>
+  
+  <!-- Time -->
+  <text x="250" y="130" fill="white" font-family="Segoe UI" font-size="72" font-weight="200" text-anchor="middle" letter-spacing="8" filter="url(#glow)">14:32</text>
+  <text x="250" y="170" fill="#667eea" font-family="Segoe UI" font-size="28" font-weight="300" text-anchor="middle">:45</text>
+  
+  <!-- Date -->
+  <text x="250" y="210" fill="rgba(255,255,255,0.7)" font-family="Segoe UI" font-size="18" text-anchor="middle">14 May1s 2026, Per_embe</text>
+  <text x="250" y="235" fill="rgba(255,255,255,0.5)" font-family="Segoe UI" font-size="12" text-anchor="middle">< T�rkiye Saati (UTC+3)</text>
+  
+  <!-- Widgets -->
+  <g transform="translate(70, 260)">
+    <rect x="0" y="0" width="100" height="60" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="50" y="28" fill="white" font-family="Segoe UI" font-size="18" font-weight="300" text-anchor="middle">06:12</text>
+    <text x="50" y="48" fill="rgba(255,255,255,0.5)" font-family="Segoe UI" font-size="10" text-anchor="middle">< G�n Doumu</text>
+    
+    <rect x="120" y="0" width="100" height="60" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="170" y="28" fill="white" font-family="Segoe UI" font-size="18" font-weight="300" text-anchor="middle">20:18</text>
+    <text x="170" y="48" fill="rgba(255,255,255,0.5)" font-family="Segoe UI" font-size="10" text-anchor="middle">< G�n Bat1m1</text>
+    
+    <rect x="240" y="0" width="100" height="60" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="290" y="28" fill="white" font-family="Segoe UI" font-size="18" font-weight="300" text-anchor="middle">65%</text>
+    <text x="290" y="48" fill="rgba(255,255,255,0.5)" font-family="Segoe UI" font-size="10" text-anchor="middle">=� G�n 0lerlemesi</text>
+  </g>
+  
+  <!-- World Clocks -->
+  <g transform="translate(85, 340)">
+    <rect x="0" y="0" width="70" height="45" rx="10" fill="rgba(255,255,255,0.03)"/>
+    <text x="35" y="18" fill="rgba(255,255,255,0.6)" font-family="Segoe UI" font-size="9" text-anchor="middle">=� New York</text>
+    <text x="35" y="36" fill="white" font-family="Segoe UI" font-size="13" font-weight="300" text-anchor="middle">07:32</text>
+    
+    <rect x="85" y="0" width="70" height="45" rx="10" fill="rgba(255,255,255,0.03)"/>
+    <text x="120" y="18" fill="rgba(255,255,255,0.6)" font-family="Segoe UI" font-size="9" text-anchor="middle">=� Paris</text>
+    <text x="120" y="36" fill="white" font-family="Segoe UI" font-size="13" font-weight="300" text-anchor="middle">13:32</text>
+    
+    <rect x="170" y="0" width="70" height="45" rx="10" fill="rgba(255,255,255,0.03)"/>
+    <text x="205" y="18" fill="rgba(255,255,255,0.6)" font-family="Segoe UI" font-size="9" text-anchor="middle"><� Tokyo</text>
+    <text x="205" y="36" fill="white" font-family="Segoe UI" font-size="13" font-weight="300" text-anchor="middle">20:32</text>
+    
+    <rect x="255" y="0" width="70" height="45" rx="10" fill="rgba(255,255,255,0.03)"/>
+    <text x="290" y="18" fill="rgba(255,255,255,0.6)" font-family="Segoe UI" font-size="9" text-anchor="middle"><	 Dubai</text>
+    <text x="290" y="36" fill="white" font-family="Segoe UI" font-size="13" font-weight="300" text-anchor="middle">15:32</text>
+  </g>
+  
+  <!-- Footer -->
+  <text x="250" y="395" fill="rgba(255,255,255,0.4)" font-family="Segoe UI" font-size="10" text-anchor="middle">Ahmet Eray Alkan</text>
+</svg>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Saat | Ahmet Eray Alkan</title>
+    <meta name="author" content="Ahmet Eray Alkan">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .clock-container {
+            text-align: center;
+        }
+
+        .time {
+            font-size: 8rem;
+            font-weight: 200;
+            color: white;
+            letter-spacing: 10px;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5),
+                         0 0 60px rgba(102, 126, 234, 0.3),
+                         0 0 90px rgba(102, 126, 234, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .time span.blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .seconds {
+            font-size: 3rem;
+            color: #667eea;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .date {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+
+        .timezone {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 50px;
+        }
+
+        .widgets {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .widget {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px 35px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .widget-value {
+            font-size: 2rem;
+            color: white;
+            font-weight: 300;
+        }
+
+        .widget-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+        }
+
+        .world-clocks {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .world-clock {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .world-clock-city {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .world-clock-time {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 300;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 30px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+            filter: blur(40px);
+            animation: float 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .glow-orb:nth-child(1) {
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow-orb:nth-child(2) {
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        @media (max-width: 768px) {
+            .time {
+                font-size: 4rem;
+                letter-spacing: 5px;
+            }
+            .seconds {
+                font-size: 2rem;
+            }
+            .widgets {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <div class="clock-container">
+        <div class="time" id="time">00<span class="blink">:</span>00</div>
+        <div class="seconds" id="seconds">:00</div>
+        <div class="date" id="date">14 Mayıs 2026, Perşembe</div>
+        <div class="timezone" id="timezone">🌍 Türkiye Saati (UTC+3)</div>
+
+        <div class="widgets">
+            <div class="widget">
+                <div class="widget-value" id="sunrise">06:12</div>
+                <div class="widget-label">🌅 Gün Doğumu</div>
+            </div>
+            <div class="widget">
+                <div class="widget-value" id="sunset">20:18</div>
+                <div class="widget-label">🌇 Gün Batımı</div>
+            </div>
+            <div class="widget">
+                <div class="widget-value" id="dayProgress">65%</div>
+                <div class="widget-label">📊 Gün İlerlemesi</div>
+            </div>
+        </div>
+
+        <div class="world-clocks">
+            <div class="world-clock">
+                <div class="world-clock-city">🗽 New York</div>
+                <div class="world-clock-time" id="nyTime">--:--</div>
+            </div>
+            <div class="world-clock">
+                <div class="world-clock-city">🗼 Paris</div>
+                <div class="world-clock-time" id="parisTime">--:--</div>
+            </div>
+            <div class="world-clock">
+                <div class="world-clock-city">🏯 Tokyo</div>
+                <div class="world-clock-time" id="tokyoTime">--:--</div>
+            </div>
+            <div class="world-clock">
+                <div class="world-clock-city">🌉 Dubai</div>
+                <div class="world-clock-time" id="dubaiTime">--:--</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Geliştirici: <a href="https://github.com/ahmeterayalkan" target="_blank">Ahmet Eray Alkan</a>
+    </div>
+
+    <script>
+        const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+        const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+        function updateClock() {
+            const now = new Date();
+            
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            
+            document.getElementById('time').innerHTML = `${hours}<span class="blink">:</span>${minutes}`;
+            document.getElementById('seconds').textContent = `:${seconds}`;
+            
+            const day = days[now.getDay()];
+            const date = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            document.getElementById('date').textContent = `${date} ${month} ${year}, ${day}`;
+
+            updateWorldClocks(now);
+            updateDayProgress(now);
+        }
+
+        function updateWorldClocks(now) {
+            const formatTime = (offset) => {
+                const d = new Date(now.getTime() + offset * 3600000);
+                return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+            };
+
+            const utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
+            
+            document.getElementById('nyTime').textContent = formatTime(-4 - (now.getTimezoneOffset() / 60));
+            document.getElementById('parisTime').textContent = formatTime(2 - (now.getTimezoneOffset() / 60));
+            document.getElementById('tokyoTime').textContent = formatTime(9 - (now.getTimezoneOffset() / 60));
+            document.getElementById('dubaiTime').textContent = formatTime(4 - (now.getTimezoneOffset() / 60));
+        }
+
+        function updateDayProgress(now) {
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const totalMinutes = hours * 60 + minutes;
+            const progress = Math.round((totalMinutes / 1440) * 100);
+            document.getElementById('dayProgress').textContent = `${progress}%`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
